@@ -15,9 +15,7 @@ Validate your work early and often:
 
 Commit your work to version control with plain git, and use a git worktree for work that runs alongside other agents. Shepherd PRs through code review (by humans or other agents) to merged and deployed.
 
-Unless the repo or the user says otherwise, merge PRs by rebasing, not with a merge commit or a squash. An agent that is the only one working on a branch may force-push it (with `--force-with-lease`) to clean up its commit history before merge.
-
-When the user says to merge a PR, run `gh pr merge <number> --rebase`. Never land a PR by pushing to its base branch, and never close a PR you landed: GitHub only marks a PR merged when its own head commit reaches the base branch.
+Unless the repo or the user says otherwise, merge PRs with `gh pr merge --rebase`, not with a merge commit, a squash, or a push to the base branch. Before merging, clean up the branch's commit history, force-pushing with `--force-with-lease`. If another session works on the branch, tell it, since it will need to rebase.
 
 ## GitHub identity
 
