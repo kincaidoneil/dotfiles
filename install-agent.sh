@@ -1,7 +1,7 @@
 #!/bin/bash
 # Sets up a remote agent machine, such as a Claude Code cloud environment, with the parts of
 # these dotfiles agents need: the agent gh wrapper and the global agent instructions. It is
-# not the full install.sh. See README.md, "Remote agents".
+# not the full install.sh. See README.md, "Agent GitHub identity".
 #
 #   curl -fsSL https://raw.githubusercontent.com/kincaidoneil/dotfiles/main/install-agent.sh | bash
 #
