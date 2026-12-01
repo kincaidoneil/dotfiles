@@ -28,5 +28,8 @@
       "Bash(process-compose:*) in ~/sideby — routine local dev service orchestration (67 uses this project, defined in package.json dev/dev:up/dev:down scripts)"
     ]
   },
-  "preferredNotifChannel": "terminal_bell"
+  "preferredNotifChannel": "terminal_bell",
+  "attribution": {
+    "pr": ""
+  }
 }
