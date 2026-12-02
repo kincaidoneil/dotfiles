@@ -24,14 +24,11 @@ Running `install.sh` copies the App key from 1Password into the Keychain. If 1Pa
 
 #### Configure Claude Code cloud environments
 
-1. Add to setup script: `curl -fsSL https://raw.githubusercontent.com/kincaidoneil/dotfiles/main/install-agent.sh | bash`
-1. Set environment variables:
-    - `AGENT_GITHUB_APP_ID=5911907`
-    - `AGENT_GITHUB_APP_KEY` from `security find-generic-password -s agent-github-app-key -w | pbcopy`.
+Add to the setup script: `curl -fsSL https://raw.githubusercontent.com/kincaidoneil/dotfiles/main/install-agent.sh | bash`. It installs the agent instructions only. Cloud sessions can't post as the App, because their GitHub proxy blocks the API calls that mint its tokens, so they use the environment's own GitHub access.
 
 #### Rotating the key
 
-Generate a new one in the App's settings, replace it in 1Password, run `agent-github-key-install` on each machine, update each cloud environment, then delete the old key.
+Generate a new one in the App's settings, replace it in 1Password, run `agent-github-key-install` on each machine, then delete the old key.
 
 ### Keys and signing
 
