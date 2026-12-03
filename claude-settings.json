@@ -1,6 +1,13 @@
 {
   "env": {
-    "GH_CONFIG_DIR": "/Users/kincaid/.config/gh-agent"
+    "GH_CONFIG_DIR": "/Users/kincaid/.config/gh-agent",
+    "GIT_AUTHOR_NAME": "Kincaid's agent",
+    "GIT_AUTHOR_EMAIL": "364497819+kincaidoneil-agent@users.noreply.github.com",
+    "GIT_COMMITTER_NAME": "Kincaid's agent",
+    "GIT_COMMITTER_EMAIL": "364497819+kincaidoneil-agent@users.noreply.github.com",
+    "GIT_CONFIG_COUNT": "1",
+    "GIT_CONFIG_KEY_0": "commit.gpgsign",
+    "GIT_CONFIG_VALUE_0": "false"
   },
   "permissions": {
     "defaultMode": "auto"
