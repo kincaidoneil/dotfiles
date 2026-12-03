@@ -190,6 +190,19 @@ ln -sf "$dotfiles_dir/claude-settings.json" ~/.claude/settings.json
 ln -sf "$dotfiles_dir/AGENTS.md" ~/.claude/CLAUDE.md
 ln -sf "$dotfiles_dir/AGENTS.md" ~/.codex/AGENTS.md
 
+# Claude Code points GH_CONFIG_DIR here (claude-settings.json), so its gh and git push
+# act as the agent account. Both logins live in the keyring under ~/.config/gh; this
+# folder only marks the agent as active. gh fails here until the agent is logged in.
+mkdir -p ~/.config/gh-agent
+cat > ~/.config/gh-agent/hosts.yml << 'EOF'
+github.com:
+    git_protocol: https
+    users:
+        kincaidoneil:
+        kincaidoneil-agent:
+    user: kincaidoneil-agent
+EOF
+
 # The skills CLI owns .agents/skills and .claude/skills, so both are gitignored.
 # Skills we maintain ourselves are tracked in skills/ and linked in beside them.
 mkdir -p "$dotfiles_dir/.agents/skills" "$dotfiles_dir/.claude/skills"

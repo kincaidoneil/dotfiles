@@ -1,6 +1,6 @@
 {
   "env": {
-    "AGENT_GITHUB_USER": "kincaidoneil-agent"
+    "GH_CONFIG_DIR": "/Users/kincaid/.config/gh-agent"
   },
   "permissions": {
     "defaultMode": "auto"
