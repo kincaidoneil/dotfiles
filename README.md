@@ -16,19 +16,22 @@ Skills come from two places. `skills-lock.json` pins the ones the [skills CLI](h
 
 ### Agent GitHub identity
 
-Agents comment, review, and open PRs as the `kincaidoneil-agent` GitHub App. `agent-bin/gh` wraps `gh` and uses an App token when `AGENT_GITHUB_APP_ID` and `AGENT_GITHUB_APP_KEY` are set. `claude-settings.json` sets them for Claude Code only.
+Agents comment, review, push, and open PRs as the `kincaidoneil-agent` GitHub account. Locally, `agent-bin/gh` wraps `gh` and uses that account's token when `AGENT_GITHUB_USER` is set, which `claude-settings.json` does for Claude Code only. In Claude Code cloud sessions, the GitHub account connected to claude.ai is `kincaidoneil-agent`.
+
+Invite `kincaidoneil-agent` as a collaborator on each repo agents work on.
 
 #### Configure new Mac
 
-Running `install.sh` copies the App key from 1Password into the Keychain. If 1Password wasn't set up yet, run `agent-github-key-install` later.
+Log in to `gh` as both accounts, and end with yourself active:
+
+```bash
+gh auth login  # as kincaidoneil-agent, from a browser signed in to it
+gh auth switch --user kincaidoneil
+```
 
 #### Configure Claude Code cloud environments
 
-Add to the setup script: `curl -fsSL https://raw.githubusercontent.com/kincaidoneil/dotfiles/main/install-agent.sh | bash`. It installs the agent instructions only. Cloud sessions can't post as the App, because their GitHub proxy blocks the API calls that mint its tokens, so they use the environment's own GitHub access.
-
-#### Rotating the key
-
-Generate a new one in the App's settings, replace it in 1Password, run `agent-github-key-install` on each machine, then delete the old key.
+Add to the setup script: `curl -fsSL https://raw.githubusercontent.com/kincaidoneil/dotfiles/main/install-agent.sh | bash`. It installs the agent instructions.
 
 ### Keys and signing
 

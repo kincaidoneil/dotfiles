@@ -1,7 +1,6 @@
 {
   "env": {
-    "AGENT_GITHUB_APP_ID": "5911907",
-    "AGENT_GITHUB_APP_KEY": "keychain:agent-github-app-key"
+    "AGENT_GITHUB_USER": "kincaidoneil-agent"
   },
   "permissions": {
     "defaultMode": "auto"
