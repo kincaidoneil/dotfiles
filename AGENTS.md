@@ -21,9 +21,9 @@ Unless the repo or the user says otherwise, merge PRs with `gh pr merge --rebase
 
 Agents act on GitHub as the `kincaidoneil-agent` account. That way the user can tell agent work from their own, and can approve PRs an agent opened.
 
-- **Locally, `gh` is wrapped.** `~/dotfiles/agent-bin/gh` runs each `gh` command as the account named in `AGENT_GITHUB_USER`. If `which gh` doesn't print that path, run `export PATH="$HOME/dotfiles/agent-bin:$PATH"`. `git push`, `gh auth`, and `gh repo create` still run as the user, so new repos belong to them. After creating a repo, invite the agent account: `AGENT_GITHUB_USER= gh api -X PUT repos/<owner>/<repo>/collaborators/kincaidoneil-agent -f permission=push`.
-- **If `AGENT_GITHUB_USER` is unset, `gh` runs as the user** and warns. Then mark anything you post as agent-written. If the wrapper can't get the agent account's token, it fails rather than post as the user; report the error instead of working around it.
-- **Claude Code cloud sessions have no wrapper.** `gh` and `git push` there run as the GitHub account connected to claude.ai, which is `kincaidoneil-agent`.
+- **Locally, Claude Code sets `GH_CONFIG_DIR`** to a gh config folder where the agent account is active, so `gh` and `git push` (through gh's git credential helper) act as that account. `gh api user --jq .login` shows which account you are. If it prints the user's login, as in Codex or other harnesses, mark anything you post as agent-written. If `gh` reports no login, report it instead of working around it.
+- **New repos belong to the user.** Create them with `GH_CONFIG_DIR= gh repo create`, then invite the agent account: `GH_CONFIG_DIR= gh api -X PUT repos/<owner>/<repo>/collaborators/kincaidoneil-agent -f permission=push`. The agent account can push only to repos it is invited to.
+- **In Claude Code cloud sessions,** `gh` and `git push` run as the GitHub account connected to claude.ai, which is `kincaidoneil-agent`.
 - **Sign what you write.** End every comment, review, and PR body with the model and the harness running it, for example `— Opus 5.5, Claude Code`, `— GPT 6.2 Astra, Codex`, or `— Kimi K3.1, Pi`. One account covers every agent, so the signature is what tells them apart.
 
 ## Suggested multi-agent setup for Claude
