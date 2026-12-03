@@ -19,13 +19,12 @@ Unless the repo or the user says otherwise, merge PRs with `gh pr merge --rebase
 
 ## GitHub identity
 
-Agents act on GitHub as the `kincaidoneil-agent` GitHub App, so their comments, reviews, and PRs show as `kincaidoneil-agent[bot]`. That way the user can tell agent writing from their own, and can approve PRs an agent opened.
+Agents act on GitHub as the `kincaidoneil-agent` account. That way the user can tell agent work from their own, and can approve PRs an agent opened.
 
-- **`gh` is wrapped.** `~/dotfiles/agent-bin/gh` gives each `gh` command a 1-hour App token when `AGENT_GITHUB_APP_ID` and `AGENT_GITHUB_APP_KEY` are set. If `which gh` doesn't print that path, run `export PATH="$HOME/dotfiles/agent-bin:$PATH"`.
-- **The App can comment, review, open PRs and issues, and read code and CI. It cannot push or merge.** `git push`, `gh auth`, and `gh pr merge` still run as the user.
-- **If the credentials are unset, `gh` runs as the user** and warns. Then mark anything you post as agent-written. If minting a token fails, `gh` fails rather than post as the user; report the error instead of working around it.
-- **Claude Code cloud sessions have no wrapper and no App.** `gh` there uses the environment's own GitHub access, so mark anything you post as agent-written.
-- **Sign what you write.** End every comment, review, and PR body with the model and the harness running it, for example `— Opus 5.5, Claude Code`, `— GPT 6.2 Astra, Codex`, or `— Kimi K3.1, Pi`. One App covers every agent, so the signature is what tells them apart.
+- **Locally, `gh` is wrapped.** `~/dotfiles/agent-bin/gh` runs each `gh` command as the account named in `AGENT_GITHUB_USER`. If `which gh` doesn't print that path, run `export PATH="$HOME/dotfiles/agent-bin:$PATH"`. `git push`, `gh auth`, and `gh repo create` still run as the user, so new repos belong to them. After creating a repo, invite the agent account: `AGENT_GITHUB_USER= gh api -X PUT repos/<owner>/<repo>/collaborators/kincaidoneil-agent -f permission=push`.
+- **If `AGENT_GITHUB_USER` is unset, `gh` runs as the user** and warns. Then mark anything you post as agent-written. If the wrapper can't get the agent account's token, it fails rather than post as the user; report the error instead of working around it.
+- **Claude Code cloud sessions have no wrapper.** `gh` and `git push` there run as the GitHub account connected to claude.ai, which is `kincaidoneil-agent`.
+- **Sign what you write.** End every comment, review, and PR body with the model and the harness running it, for example `— Opus 5.5, Claude Code`, `— GPT 6.2 Astra, Codex`, or `— Kimi K3.1, Pi`. One account covers every agent, so the signature is what tells them apart.
 
 ## Suggested multi-agent setup for Claude
 

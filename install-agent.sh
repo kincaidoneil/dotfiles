@@ -4,8 +4,7 @@
 #
 #   curl -fsSL https://raw.githubusercontent.com/kincaidoneil/dotfiles/main/install-agent.sh | bash
 #
-# It leaves gh alone. Cloud sessions reach GitHub through a proxy that only allows
-# repos/{owner}/{repo}/ paths, so they can't mint App tokens.
+# It leaves gh alone: cloud sessions act as the GitHub account connected to claude.ai.
 
 set -euo pipefail
 
