@@ -16,7 +16,7 @@ Skills come from two places. `skills-lock.json` pins the ones the [skills CLI](h
 
 ### Agent GitHub identity
 
-Agents comment, review, push, and open PRs as the `kincaidoneil-agent` GitHub account. Locally, `claude-settings.json` sets `GH_CONFIG_DIR` to `~/.config/gh-agent`, which `install.sh` writes: a gh config folder where the agent account is active, reusing the logins in the keyring. My own shells keep using `~/.config/gh`. In Claude Code cloud sessions, the GitHub account connected to claude.ai is `kincaidoneil-agent`.
+Agents comment, review, push, and open PRs as the `kincaidoneil-agent` GitHub account. Locally, `claude-settings.json` sets `GH_CONFIG_DIR` to `~/.config/gh-agent`, which `install.sh` writes: a gh config folder where the agent account is active, reusing the logins in the keyring. It also sets git's author and committer to the agent account and turns off commit signing, since the signing key is mine. My own shells keep using `~/.config/gh` and my git identity. In Claude Code cloud sessions, the GitHub account connected to claude.ai is `kincaidoneil-agent`.
 
 Invite `kincaidoneil-agent` as a collaborator on each repo agents work on.
 
